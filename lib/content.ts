@@ -44,11 +44,26 @@ export const interviews = [
 ];
 
 export const faqs = [
-  {q:'Where should I begin?',a:'You can explore our practices or start with a conversation. Share what interests you, and the team will explain the available options and help you choose a next step.'},
-  {q:'What is ANTARAA?',a:'ANTARAA is Tattva Mindlabs’ signature inner-transformation workshop. Its launch is planned for 20 December. You can express interest to receive details about the format, schedule and participation.'},
-  {q:'Are these practices a replacement for therapy?',a:'No. Tattva’s holistic practices are complementary experiences for self-exploration and personal wellbeing. They do not replace psychological therapy, diagnosis or medical care.'},
-  {q:'Are sessions online or in person?',a:'Please share your preferred format when you enquire. The team will confirm which options are available for your chosen practice or workshop.'},
-  {q:'How are appointments confirmed?',a:'Prepare your enquiry and send it through WhatsApp or email. The team will respond with availability, fees and next steps. Your appointment is confirmed only after you receive their confirmation.'},
+  {
+    q: "Where should I begin?",
+    a: "Explore counselling, energy and ritual practices, guided inner exploration, or body and lifestyle wellbeing. You can also start with a conversation: share your interests, and the team will explain the available options.",
+  },
+  {
+    q: "What is ANTARAA?",
+    a: "ANTARAA is Tattva Mindlabs’ signature inner-transformation workshop. Its launch is planned for 20 December. You can express interest to receive details about the format, schedule and participation.",
+  },
+  {
+    q: "How are counselling and complementary practices different?",
+    a: "Counselling involves a practitioner-led assessment and an agreed approach. Energy, ritual and spiritual regression practices are complementary experiences and do not replace psychological therapy or medical care. Ask the team about the practitioner, scope and suitability of any offering.",
+  },
+  {
+    q: "Are sessions online or in person?",
+    a: "Please share your preferred format when you enquire. The team will confirm which options are available for your chosen practice or workshop.",
+  },
+  {
+    q: "How are appointments confirmed?",
+    a: "Prepare your enquiry and send it through WhatsApp or email. The team will respond with availability, fees and next steps. Your appointment is confirmed only after you receive their confirmation.",
+  },
 ];
 
 export function enquiryLink(interest: string, type = 'consultation') {

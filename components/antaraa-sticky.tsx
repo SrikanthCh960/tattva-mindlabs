@@ -28,7 +28,7 @@ export function AntaraaSticky() {
   const currentPage = pathname?.replace(/\/$/, '');
   if (!open || currentPage === '/programs/antaraa' || currentPage === '/contact') return null;
 
-  return <aside className="antaraa-sticky" aria-label="ANTARAA workshop invitation" onKeyDown={event => {
+  return <aside className={pathname?.startsWith("/services") ? "antaraa-sticky is-service-page" : "antaraa-sticky"} aria-label="ANTARAA workshop invitation" onKeyDown={event => {
     if (event.key === 'Escape') {event.preventDefault(); event.stopPropagation(); dismiss();}
   }}>
     <Link href="/programs/antaraa/" className="antaraa-sticky-poster" aria-label="Discover ANTARAA">

@@ -1,10 +1,15 @@
 {
   "project": "Tattva Mindlabs",
-  "source_commit": "f50fcc111441a1a0fc711746d34119fc0970be95",
-  "exported_at_utc": "2026-10-10T10:35:00.981206+00:00",
-  "source_files": 157,
-  "static_files": 222,
-  "source_folder": "tattva-mindlabs",
-  "static_export_folder": "tattva-mindlabs/out",
-  "git_history_included": false
+  "export_type": "Next.js source reconstruction from the published preview",
+  "github_base_commit": "01b02bc279add8a88459419e818f3a24001889e4",
+  "reference": {
+    "chatgpt_sites_version": 36,
+    "sites_source_commit": "e861a8e7c573fdae3d9ff693f19167e01efd78f3",
+    "published_url": "https://tattva-mindlabs.srikanth-digital2s.chatgpt.site/"
+  },
+  "verification": {
+    "rendered_routes_compared_to_preview": 23,
+    "homepage_offering_cards_compared_to_preview": 6,
+    "production_build": "Blocked in the workspace because the npm registry was unreachable"
+  }
 }

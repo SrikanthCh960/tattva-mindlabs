@@ -6,10 +6,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {usePathname} from 'next/navigation';
 import {NavigationMenu} from 'radix-ui';
-import {ChevronDown, Menu, MessageCircle} from 'lucide-react';
+import {ChevronDown, Menu, MessageCircle, Phone} from 'lucide-react';
 import {Brand} from './brand';
 import {SocialLinks} from './social-links';
 import {menuGroups} from '@/lib/navigation';
+import {contact} from '@/lib/content';
 import {Sheet, SheetContent, SheetTitle, SheetTrigger, SheetDescription} from '@/components/ui/sheet';
 import {Accordion, AccordionContent, AccordionItem, AccordionTrigger} from '@/components/ui/accordion';
 import './modern-header.css';
@@ -21,6 +22,22 @@ const Destination = forwardRef<HTMLAnchorElement, ComponentPropsWithoutRef<'a'> 
     : <Link href={href} ref={ref} {...props}>{children}</Link>
 );
 Destination.displayName = 'Destination';
+
+function ServiceMenuContact({onNavigate}: {onNavigate: () => void}) {
+  const message = encodeURIComponent('Hello Tattva Mindlabs, I would like help choosing a service.');
+  return (
+    <div className="service-menu-contact">
+      <p>Need help choosing?</p>
+      <div>
+        <Destination href="/contact/?type=consultation#enquiry" className="button" onClick={onNavigate}>Enquire</Destination>
+        <a href={'tel:' + contact.phoneHref} className="service-menu-call" onClick={onNavigate}><Phone size={17} aria-hidden="true"/>Call us</a>
+        <a href={'https://wa.me/' + contact.whatsapp + '?text=' + message} target="_blank" rel="noopener noreferrer" className="service-menu-whatsapp" onClick={onNavigate}>
+          <MessageCircle size={17} aria-hidden="true"/>WhatsApp
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -55,7 +72,7 @@ export function Header() {
 
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header modern-site-header">
+    <header className="site-header modern-site-header" data-menu-open={active || mobileOpen ? "true" : undefined}>
       <div className="container modern-header-container">
         <NavigationMenu.Root className="mega-navigation" aria-label="Main navigation" value={active} onValueChange={changeMenu} activationMode="manual">
           <NavigationMenu.List className="mega-menu-list">
@@ -77,7 +94,30 @@ export function Header() {
                   </NavigationMenu.Trigger>
                 </div>
                 <NavigationMenu.Content className="mega-menu-content" data-lenis-prevent>
-                  <div className="container mega-panel">
+                  {group.offeringMenu ? (
+                    <div className="container mega-panel mega-services-panel">
+                      <div className="mega-services-top">
+                        <div>
+                          <h2>{group.label}</h2>
+                          <div className="mega-services-shortcuts">
+                            {group.links.map(item => <NavigationMenu.Link asChild onSelect={closeMenus} key={item.href}>
+                              <Destination href={item.href}>{item.label}</Destination>
+                            </NavigationMenu.Link>)}
+                          </div>
+                        </div>
+                        <ServiceMenuContact onNavigate={closeMenus}/>
+                      </div>
+                      <div className="mega-offering-grid">
+                        {group.features.map(item => <NavigationMenu.Link asChild onSelect={closeMenus} key={item.href}>
+                          <Destination className="mega-feature mega-offering-card" href={item.href} aria-label={item.title}>
+                            <span className="mega-feature-image"><Image src={item.image} alt="" fill sizes="400px"/></span>
+                            <span className="mega-feature-title">{item.title}</span>
+                            <span className="mega-feature-detail">{item.detail}</span>
+                          </Destination>
+                        </NavigationMenu.Link>)}
+                      </div>
+                    </div>
+                  ) : <div className="container mega-panel">
                     <div className="mega-panel-intro">
                       <p className="mega-panel-kicker">Explore Tattva</p>
                       <h2>{group.label}</h2>
@@ -102,7 +142,7 @@ export function Header() {
                       </div>
                       {group.note && <p className="mega-panel-note">{group.note}</p>}
                     </div>
-                  </div>
+                  </div>}
                 </NavigationMenu.Content>
                 </>}
               </NavigationMenu.Item>
@@ -129,6 +169,15 @@ export function Header() {
                     </div>
                     <AccordionContent className="mobile-group-content">
                       <ul>{group.links.map(item => <li key={item.href}><Destination href={item.href} onClick={closeMenus}>{item.label}</Destination></li>)}</ul>
+                      {group.offeringMenu && <>
+                        <div className="mobile-offering-links">
+                          {group.features.map(item => <Destination href={item.href} className="mobile-offering-link" onClick={closeMenus} key={item.href}>
+                            <span className="mobile-offering-image"><Image src={item.image} alt="" fill sizes="72px"/></span>
+                            <span>{item.title}</span>
+                          </Destination>)}
+                        </div>
+                        <ServiceMenuContact onNavigate={closeMenus}/>
+                      </>}
                     </AccordionContent>
                   </AccordionItem>)}
                 </Accordion>

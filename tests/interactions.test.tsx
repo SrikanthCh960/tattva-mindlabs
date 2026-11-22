@@ -6,7 +6,7 @@ import {PracticeCatalog} from '@/components/practice-catalog';
 import {MediaGrid} from '@/components/media';
 import {FAQ} from '@/components/faq';
 import {Header} from '@/components/header';
-vi.mock('next/navigation',()=>({usePathname:()=>'/'}));
+vi.mock('next/navigation',()=>({usePathname:()=>'/',useSearchParams:()=>new URLSearchParams(window.location.search)}));
 vi.mock('next/image',()=>({default:({fill,priority,sizes,...props}:Record<string,unknown>)=><img {...props}/>}));
 afterEach(()=>{cleanup();window.history.replaceState({},'','/')});
 describe('Client interactions',()=>{
@@ -14,7 +14,7 @@ describe('Client interactions',()=>{
   window.history.replaceState({},'','/contact/?type=antaraa&interest=ANTARAA#enquiry');
   render(<EnquiryForm/>);const user=userEvent.setup();
   expect((screen.getByLabelText('I’m interested in') as HTMLSelectElement).value).toBe('antaraa');
-  expect((screen.getByLabelText('Practice or area of interest') as HTMLSelectElement).value).toBe('ANTARAA');
+  expect((screen.getByLabelText('Service or area of interest') as HTMLSelectElement).value).toBe('ANTARAA');
   expect(screen.queryByText('Your enquiry is ready to send.')).toBeNull();
   await user.type(screen.getByLabelText(/Your name/),'Review Visitor');
   await user.type(screen.getByLabelText(/Mobile number/),'9999999999');
@@ -29,7 +29,7 @@ describe('Client interactions',()=>{
  it('preselects a product enquiry from its CTA',()=>{
   window.history.replaceState({},'','/contact/?type=product&interest=Divine%20Vibrance#enquiry');render(<EnquiryForm/>);
   expect((screen.getByLabelText('I’m interested in') as HTMLSelectElement).value).toBe('product');
-  expect((screen.getByLabelText('Practice or area of interest') as HTMLSelectElement).value).toBe('Divine Vibrance');
+  expect((screen.getByLabelText('Service or area of interest') as HTMLSelectElement).value).toBe('Divine Vibrance');
  });
  it('filters all 11 confirmed practices into their three groups',async()=>{
   render(<PracticeCatalog/>);const user=userEvent.setup();

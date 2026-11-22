@@ -15,6 +15,8 @@ const revealSelector = [
   '.contact-information', '.enquiry-card', '.faq-grid>div:first-child', '.cta-inner',
   '.social-tile', '.story-image', '.recognitions-heading', '.recognition-list>li',
   '.volunteer-teaser-copy', '.volunteer-photo', '.volunteer-guidance',
+  '.directory-category-card', '.directory-service-card', '.directory-section-heading',
+  '.directory-enquiry-copy', '.directory-approach-grid article', '.directory-practitioner-panel',
   '.volunteer-form-card', '.connect-banner-copy', '.related-grid>a', '.footer-grid>div',
 ].join(',');
 
