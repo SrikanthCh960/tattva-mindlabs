@@ -1248,6 +1248,12 @@ body:has(.service-lead-dock) .site-footer {
     padding: 10px 12px 10px 17px;
   }
 
+  body:has(.service-lead-dock:not(.is-hidden)) .antaraa-sticky {
+    --antaraa-dock-offset: calc(92px + env(safe-area-inset-bottom));
+    bottom: var(--antaraa-dock-offset);
+    max-height: calc(100svh - var(--antaraa-dock-offset) - 12px - env(safe-area-inset-top));
+  }
+
   .antaraa-sticky.is-service-page {
     display: none;
   }

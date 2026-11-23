@@ -46,6 +46,20 @@
   .antaraa-sticky-interest:hover{background:#f2f3e7;border-color:#f2f3e7}
   .antaraa-sticky-close:hover{background:#ffffff12}
 }
+@media(max-width:640px){
+  .antaraa-sticky .antaraa-sticky-close{
+    position:absolute;z-index:1;top:10px;right:10px;
+    width:44px;height:44px;min-width:0;padding:0;
+    border-radius:50%;background:transparent;
+  }
+  .antaraa-sticky-close span{display:none}
+  .antaraa-sticky-close::before{
+    content:'';position:absolute;inset:7px;border:1px solid #d5e0c48c;
+    border-radius:50%;background:#102d25;
+  }
+  .antaraa-sticky-close svg{position:relative;width:16px;height:16px}
+  .antaraa-sticky-close:active::before{background:#21463b}
+}
 @media(max-width:600px){
   .antaraa-sticky{
     right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));

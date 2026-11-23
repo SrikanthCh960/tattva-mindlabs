@@ -44,7 +44,9 @@ export function AntaraaSticky() {
     </Link>
     <div className="antaraa-sticky-actions">
       <Link href={enquiryLink('ANTARAA', 'antaraa')} className="antaraa-sticky-interest">Express your interest<ArrowUpRight size={15} aria-hidden="true"/></Link>
-      <button type="button" className="antaraa-sticky-close" onClick={dismiss} aria-label="Close ANTARAA invitation">Close<X size={14} aria-hidden="true"/></button>
+      <button type="button" className="antaraa-sticky-close" onClick={dismiss} aria-label="Close ANTARAA invitation">
+        <span>Close</span><X size={14} aria-hidden="true"/>
+      </button>
     </div>
   </aside>;
 }
