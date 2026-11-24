@@ -169,7 +169,7 @@ function Approaches() {
     <section className="section directory-approaches-section" id="approaches">
       <div className="container">
         <DirectoryHeading eyebrow="Approaches to discuss" title={<>Different approaches.<br/><em>A considered choice.</em></>}>
-          <p>The practitioner explains which approaches they offer and assesses suitability with you. These descriptions introduce the conversation; they are not a self-assessment.</p>
+          <p>Your practitioner can explain the approaches they offer and help you decide which might suit your needs.</p>
         </DirectoryHeading>
         <div className="directory-approach-grid">
           {counsellingApproaches.map(approach => (
@@ -225,7 +225,7 @@ export function ServicePage({service}: {service: DirectoryService}) {
             </div>
             <div className="directory-limitations">
               {counselling ? <UserRound size={20} aria-hidden="true"/> : <Info size={20} aria-hidden="true"/>}
-              <div><h3>{counselling ? 'Assessment, consent and clarity' : 'Scope & suitability'}</h3><p>{service.suitability}</p></div>
+              <div><h3>{counselling ? 'Confidentiality, consent and your pace' : 'Scope & suitability'}</h3><p>{service.suitability}</p></div>
             </div>
           </div>
           <SessionDetails counselling={counselling} cta={service.cta}/>
@@ -236,7 +236,7 @@ export function ServicePage({service}: {service: DirectoryService}) {
       <DirectoryEnquiry source={service.name} service={service}/>
       <section className="section directory-related">
         <div className="container">
-          <DirectoryHeading eyebrow="Continue exploring" title={counselling ? 'Other counselling support.' : 'Within ' + category.shortName + '.'}>
+          <DirectoryHeading eyebrow="Continue exploring" title={counselling ? 'Other Counselling Support' : 'Within ' + category.shortName + '.'}>
             <Link className="text-link" href={categoryHref(category.id)}>View the category</Link>
           </DirectoryHeading>
           <ServiceCards services={related}/>

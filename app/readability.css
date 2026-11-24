@@ -87,3 +87,27 @@ body {
     font-size: clamp(2.375rem, 8.2vw, 2.875rem);
   }
 }
+
+.home-tattva-feature {
+  background: #63452f;
+}
+
+.home-tattva-feature .antaraa-copy strong {
+  color: #f9ecda;
+}
+
+.home-tattva-feature .image-annotation {
+  position: absolute;
+  background: #3c2a20de;
+}
+
+.home-tattva-feature .image-annotation span,
+.home-tattva-feature .image-annotation small {
+  display: block;
+}
+
+.home-tattva-feature .image-annotation small {
+  font-family: var(--font-body), sans-serif;
+  font-size: .875rem;
+  font-style: normal;
+}

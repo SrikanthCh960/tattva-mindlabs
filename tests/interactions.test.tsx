@@ -18,13 +18,27 @@ describe('Client interactions',()=>{
   expect(screen.queryByText('Your enquiry is ready to send.')).toBeNull();
   await user.type(screen.getByLabelText(/Your name/),'Review Visitor');
   await user.type(screen.getByLabelText(/Mobile number/),'9999999999');
-  await user.click(screen.getByRole('button',{name:'Prepare my enquiry'}));
+  await user.click(screen.getByRole('button',{name:'Review my message'}));
   const link=screen.getByRole('link',{name:'Continue on WhatsApp'}) as HTMLAnchorElement;
   const url=new URL(link.href);expect(url.host).toBe('wa.me');expect(url.pathname).toBe('/919014428518');
   expect(url.searchParams.get('text')).toContain('ANTARAA');expect(url.searchParams.get('text')).toContain('Review Visitor');
   expect(screen.getByText(/hasn’t been sent yet/)).toBeTruthy();
   expect((screen.getByRole('link',{name:'Open email'}) as HTMLAnchorElement).href).toContain('mailto:tattvamindlabs2k@gmail.com');
   await user.type(screen.getByLabelText(/Your name/),' edited');expect(screen.queryByText('Your enquiry is ready to send.')).toBeNull();
+ });
+ it('accepts an email address alone and leaves unsupplied preferences out of the preview', async () => {
+  render(<EnquiryForm/>);
+  const user = userEvent.setup();
+  await user.type(screen.getByLabelText(/Your name/), 'Review Visitor');
+  await user.click(screen.getByRole('button', {name: 'Review my message'}));
+  expect(screen.queryByText('Your enquiry is ready to send.')).toBeNull();
+
+  await user.type(screen.getByLabelText('Email address'), 'visitor@example.com');
+  await user.click(screen.getByRole('button', {name: 'Review my message'}));
+  const handoff = screen.getByRole('link', {name: 'Continue on WhatsApp'}) as HTMLAnchorElement;
+  const message = new URL(handoff.href).searchParams.get('text');
+  expect(message).toContain('Email: visitor@example.com');
+  expect(message).not.toMatch(/Mobile:|Preferred format:|Preferred time:/);
  });
  it('preselects a product enquiry from its CTA',()=>{
   window.history.replaceState({},'','/contact/?type=product&interest=Divine%20Vibrance#enquiry');render(<EnquiryForm/>);

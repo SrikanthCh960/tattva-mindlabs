@@ -40,11 +40,11 @@ export function HomeOfferings() {
       <section className="section home-offerings-section home-practices-section" id="home-practices" aria-labelledby="home-practices-heading">
         <div className="container">
           <div className="section-heading split-heading">
-            <div><p className="eyebrow">Make room for yourself</p><h2 id="home-practices-heading">Practices</h2></div>
-            <p>Discover individual experiences and find out what each practice involves.</p>
+            <div><p className="eyebrow">Make room for yourself</p><h2 id="home-practices-heading">Featured practices</h2></div>
+            <p>Explore three individual experiences from across Tattva’s services.</p>
           </div>
           <FeaturedOfferingGrid offerings={featuredPractices} kind="practice"/>
-          <div className="home-offerings-action"><Link className="button" href="/practices/">View all Practices</Link></div>
+          <div className="home-offerings-action"><Link className="button" href="/practices/">Explore featured practices</Link></div>
         </div>
       </section>
     </div>

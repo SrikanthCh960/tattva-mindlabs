@@ -1080,10 +1080,8 @@
   pointer-events: none;
 }
 
-body:has(.service-lead-dock.is-hidden) .antaraa-sticky.is-service-page {
-  opacity: 0;
+body:has(.antaraa-sticky) .home-service-lead-dock {
   visibility: hidden;
-  pointer-events: none;
 }
 
 body:has(.service-lead-dock) .site-footer {
@@ -1246,16 +1244,6 @@ body:has(.service-lead-dock) .site-footer {
     max-width: 650px;
     margin: auto;
     padding: 10px 12px 10px 17px;
-  }
-
-  body:has(.service-lead-dock:not(.is-hidden)) .antaraa-sticky {
-    --antaraa-dock-offset: calc(92px + env(safe-area-inset-bottom));
-    bottom: var(--antaraa-dock-offset);
-    max-height: calc(100svh - var(--antaraa-dock-offset) - 12px - env(safe-area-inset-top));
-  }
-
-  .antaraa-sticky.is-service-page {
-    display: none;
   }
 
   .directory-practitioner-panel {
@@ -1656,12 +1644,6 @@ body:has(.service-lead-dock) .site-footer {
   padding-top: 24px;
 }
 
-:is(body:has(#home-offerings):has(.service-lead-dock.is-discovery-visible) .antaraa-sticky,body:has(#practices-directory):has(.service-lead-dock.is-discovery-visible) .antaraa-sticky) {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
 body:has(.modern-site-header[data-menu-open=true]) :is(.service-lead-dock,.antaraa-sticky) {
   opacity: 0;
   visibility: hidden;
@@ -1882,4 +1864,18 @@ body:has(.modern-site-header[data-menu-open=true]) :is(.service-lead-dock,.antar
   .mega-menu-content:has(>.mega-services-panel)[data-state=open] {
     animation: none;
   }
+}
+
+.enquiry-contact-note {
+  margin: 0;
+  font-size: .875rem;
+  color: #655349;
+}
+
+.enquiry-message-preview {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

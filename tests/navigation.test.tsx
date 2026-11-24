@@ -19,7 +19,7 @@ afterEach(() => {cleanup(); window.history.replaceState({}, '', '/');});
 describe('Photographic navigation', () => {
   const destinations = [
     ['About Us', '/about/'], ['Services', '/services/'],
-    ['Workshop', '/programs/'], ['Practices', '/practices/'], ['Products', '/products/'],
+    ['Workshop', '/programs/'], ['Products', '/products/'],
   ] as const;
 
   it('links each desktop title directly to its page and keeps its submenu on a separate button', async () => {
@@ -99,7 +99,7 @@ describe('Photographic navigation', () => {
     expect(document.activeElement).toBe(products);
   });
 
-  it('places volunteering under About Us and keeps Practices in the mobile menu and Contact Us as a direct link', async () => {
+  it('places volunteering under About Us and featured practices under Services', async () => {
     render(<Header/>);
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', {name: 'Open navigation'}));
@@ -107,7 +107,9 @@ describe('Photographic navigation', () => {
     expect(dialog.queryByRole('button', {name: 'Explore'})).toBeNull();
     expect(dialog.queryByRole('button', {name: 'Contact Us'})).toBeNull();
     expect(dialog.queryByRole('link', {name: 'Explore'})).toBeNull();
-    expect(dialog.getByRole('link', {name: 'Practices'}).getAttribute('href')).toMatch(/^\/practices\/?$/);
+    expect(dialog.queryByRole('link', {name: 'Practices'})).toBeNull();
+    await user.click(dialog.getByRole('button', {name: 'Open Services submenu'}));
+    expect(dialog.getByRole('link', {name: 'Featured practices'}).getAttribute('href')).toMatch(/^\/practices\/?$/);
     expect(dialog.getByRole('link', {name: 'Contact Us'}).getAttribute('href')).toMatch(/^\/contact\/?$/);
     await user.click(dialog.getByRole('button', {name: 'Open About Us submenu'}));
     const interest = dialog.getByRole('link', {name: 'Volunteering'});
@@ -121,7 +123,7 @@ describe('Photographic navigation', () => {
   it('keeps panels populated on repeated hover switches and closes them over direct links', async () => {
     const {container} = render(<Header/>);
     const nav = within(screen.getByRole('navigation', {name: 'Main navigation'}));
-    expect(nav.getAllByRole('button').map(button => button.getAttribute('aria-label'))).toEqual(['Open About Us submenu', 'Open Services submenu', 'Open Workshop submenu', 'Open Practices submenu', 'Open Products submenu']);
+    expect(nav.getAllByRole('button').map(button => button.getAttribute('aria-label'))).toEqual(['Open About Us submenu', 'Open Services submenu', 'Open Workshop submenu', 'Open Products submenu']);
     expect(nav.queryByRole('button', {name: 'Volunteering'})).toBeNull();
     let previous: HTMLElement | null = null;
     for (const name of ['About Us', 'Services', 'Products', 'About Us', 'Workshop', 'Products', 'About Us']) {

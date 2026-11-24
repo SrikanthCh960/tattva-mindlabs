@@ -13,6 +13,6 @@ export default function Practices() {
     <section className="section practices-directory" id="practices-directory" aria-label="Featured practices">
       <div className="container"><FeaturedOfferingGrid offerings={featuredPractices} kind="practice"/></div>
     </section>
-    <ServiceLeadDock title="Explore a practice" href="/contact/?type=consultation#enquiry" discoveryId="practices-directory"/>
+    <ServiceLeadDock title="Explore a practice" href="/contact/?type=consultation#enquiry"/>
   </>;
 }

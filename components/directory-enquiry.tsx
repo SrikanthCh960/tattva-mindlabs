@@ -4,7 +4,7 @@ import {contact} from '@/lib/content';
 import type {CategoryId, DirectoryService} from '@/lib/service-directory';
 
 const assurances = [
-  'Choose an offering, or ask for help choosing.',
+  'Ask which service or workshop may suit what you’re looking for.',
   'Review your message before sending.',
   'The team confirms availability and appointments personally.',
 ];
@@ -28,7 +28,7 @@ export function DirectoryEnquiry({
           <a className="directory-phone-link" href={'tel:' + contact.phoneHref}>
             <Phone size={20} aria-hidden="true"/><span>Prefer to speak?<strong>{contact.phone}</strong></span>
           </a>
-          <p className="directory-enquiry-location">Based in Nagole, Hyderabad. Please confirm your appointment and venue before visiting.</p>
+          <p className="directory-enquiry-location">{contact.address}<br/>Please confirm your appointment and venue before visiting.</p>
         </div>
         <EnquiryForm
           source={source}

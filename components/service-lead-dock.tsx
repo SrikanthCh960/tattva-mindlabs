@@ -3,12 +3,14 @@
 import {useEffect, useState} from 'react';
 import {MessageCircle, Phone} from 'lucide-react';
 import {contact} from '@/lib/content';
+import {usePastSection} from './use-past-section';
 
 export function ServiceLeadDock({
-  title, href = '#enquiry', discoveryId,
-}: {title: string; href?: string; discoveryId?: string}) {
-  const [discoveryVisible, setDiscoveryVisible] = useState(false);
+  title, href = '#enquiry', afterSectionId,
+}: {title: string; href?: string; afterSectionId?: string}) {
   const [formVisible, setFormVisible] = useState(false);
+  const pastSection = usePastSection(afterSectionId);
+  const hidden = formVisible || !pastSection;
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
@@ -19,21 +21,12 @@ export function ServiceLeadDock({
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!discoveryId || typeof IntersectionObserver === 'undefined') return;
-    const discovery = document.getElementById(discoveryId);
-    if (!discovery) return;
-    const observer = new IntersectionObserver(([entry]) => setDiscoveryVisible(entry.isIntersecting), {rootMargin: '40px 0px'});
-    observer.observe(discovery);
-    return () => observer.disconnect();
-  }, [discoveryId]);
-
   return (
     <aside
-      className={'service-lead-dock' + (formVisible ? ' is-hidden' : '') + (discoveryVisible ? ' is-discovery-visible' : '')}
+      className={'service-lead-dock' + (afterSectionId ? ' home-service-lead-dock' : '') + (hidden ? ' is-hidden' : '')}
       aria-label={'Quick enquiry for ' + title}
-      aria-hidden={formVisible}
-      inert={formVisible}
+      aria-hidden={hidden}
+      inert={hidden}
     >
       <div><small>Your next step</small><strong>{title}</strong></div>
       <a href={href} className="button"><MessageCircle size={17} aria-hidden="true"/>Enquire</a>

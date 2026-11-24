@@ -1,7 +1,7 @@
 export const contact = {
   phone: '+91 90144 28518', phoneHref: '+919014428518', whatsapp: '919014428518',
   email: 'tattvamindlabs2k@gmail.com',
-  address: 'Plot No. 70, Venkatramana Colony, Nagole, Hyderabad, Telangana, India',
+  address: '4th Floor, Park, The Medical Centra, Survey No. 64, HUDA Techno, Plot 27, Phase 2, HITEC City, Hyderabad, Telangana 500081',
 };
 
 export type Practice = {

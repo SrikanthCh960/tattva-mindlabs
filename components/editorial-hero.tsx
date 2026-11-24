@@ -1,9 +1,15 @@
 'use client';
-import Image from 'next/image';import Link from 'next/link';import {useRef} from 'react';import {motion,useReducedMotion,useScroll,useTransform} from 'motion/react';import {Mouse} from 'lucide-react';
+import Link from 'next/link';import {useRef} from 'react';import {motion,useReducedMotion,useScroll,useTransform} from 'motion/react';import {Mouse} from 'lucide-react';
 export function EditorialHero(){
  const ref=useRef<HTMLElement>(null);const reduced=useReducedMotion();const {scrollYProgress}=useScroll({target:ref,offset:['start start','end start']});const y=useTransform(scrollYProgress,[0,1],[0,64]);
- return <section ref={ref} className="editorial-hero" aria-labelledby="hero-title">
-  <motion.div className="editorial-hero-media" style={{y:reduced?0:y}}><Image src="/media/archana-hero-sharp.webp" alt="Dr Archana Nanduri in an elegant white sari, against a warm amber backdrop" fill priority sizes="(max-width:760px) 100vw, 58vw"/></motion.div>
+ return <section ref={ref} id="home-hero" className="editorial-hero" aria-labelledby="hero-title">
+  <motion.div className="editorial-hero-media" style={{y:reduced?0:y}}>
+    <picture>
+      <source media="(max-width: 760px)" srcSet="/media/archana-hero-sharp.webp"/>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/media/archana-hero.webp" alt="Dr Archana Nanduri in a white sari against a warm amber backdrop" width={1920} height={800} fetchPriority="high"/>
+    </picture>
+  </motion.div>
   <div className="editorial-hero-shade" aria-hidden="true"/>
   <div className="container editorial-hero-inner"><div className="editorial-hero-copy">
    <p className="eyebrow hero-enter hero-enter-1"><span/>Tattva Mindlabs · A journey within</p>

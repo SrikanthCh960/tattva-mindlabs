@@ -19,9 +19,9 @@ const types = {
 };
 type EnquiryType = keyof typeof types;
 
-const noInterest = 'Help me choose';
+const noInterest = 'I’m not sure yet';
 const otherInterests = ['ANTARAA', 'Artisanal Bath Salts', 'Divine Vibrance', ...solutions.map(solution => solution.name)];
-const formats = ['No preference', 'Online, if available', 'In person, if available'];
+const formats = ['Online, if available', 'In person, if available'];
 
 type EnquiryProps = {
   initialCategory?: CategoryId;
@@ -52,6 +52,7 @@ function EnquiryFields({
   const [type, setType] = useState<EnquiryType>(initialType);
   const [category, setCategory] = useState<CategoryId | ''>(initialCategory ?? '');
   const [interest, setInterest] = useState(initialInterest);
+  const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const result = useRef<HTMLDivElement>(null);
 
@@ -128,9 +129,9 @@ function EnquiryFields({
       `Enquiry: ${type === 'programme' ? 'workshop' : type}`,
       categoryName && `Category: ${categoryName}`,
       `Name: ${field('name')}`,
-      `Mobile: ${field('phone')}`,
+      field('phone') && `Mobile: ${field('phone')}`,
       field('email') && `Email: ${field('email')}`,
-      `Preferred format: ${field('mode')}`,
+      field('mode') && `Preferred format: ${field('mode')}`,
       field('time') && `Preferred time: ${field('time')}`,
       `From: ${source}`,
       'Please share the practitioner or facilitator details, availability, duration and fees. Thank you.',
@@ -144,15 +145,16 @@ function EnquiryFields({
     <div className="enquiry-card service-enquiry-card">
       <p className="eyebrow">A simple place to begin</p>
       <h2 id="enquiry-title">Let’s find your<br/><em>next step.</em></h2>
-      <p className="form-intro">Share your contact details and preferences. You can review your message, then send it through WhatsApp or email.</p>
+      <p className="form-intro">Share your contact details and any preferences.</p>
       {interest !== noInterest && (
         <p className="enquiry-selection"><CheckCircle2 size={17} aria-hidden="true"/><span>Your interest: <strong>{interest}</strong></span></p>
       )}
       <form onSubmit={prepare} onChange={() => message && setMessage('')}>
         <div className="form-grid">
           <label>Your name <span>*</span><input name="name" autoComplete="name" placeholder="Full name" pattern={String.raw`.*\S.*`} required maxLength={100}/></label>
-          <label>Mobile number <span>*</span><input name="phone" type="tel" autoComplete="tel" placeholder="Your mobile number" pattern={String.raw`[+0-9 \(\)\-]{8,20}`} title="Please enter a valid mobile number." required maxLength={20}/></label>
-          <label className="full-width">Email address <small>Optional</small><input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={160}/></label>
+          <label>Mobile number<input name="phone" type="tel" autoComplete="tel" placeholder="Your mobile number" pattern={String.raw`[+ \(\)\-]*(?:[0-9][ \(\)\-]*){8,15}`} title="Please enter a valid mobile number." aria-describedby="enquiry-contact-note" required={!email.trim()} maxLength={20}/></label>
+          <label className="full-width">Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" aria-describedby="enquiry-contact-note" value={email} onChange={event => setEmail(event.target.value)} maxLength={160}/></label>
+          <p className="full-width enquiry-contact-note" id="enquiry-contact-note">Enter a mobile number or email so we can reply.</p>
           <label>I’m interested in
             <select name="type" value={type} onChange={event => changeType(event.target.value as EnquiryType)}>
               {Object.entries(types).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
@@ -179,22 +181,23 @@ function EnquiryFields({
             </select>
           </label>
           <label>Preferred format
-            <select name="mode">{formats.map(format => <option key={format}>{format}</option>)}</select>
+            <select name="mode"><option value="">No preference</option>{formats.map(format => <option key={format}>{format}</option>)}</select>
           </label>
           <label>Preferred day or time <small>Optional</small><input name="time" placeholder="For example, weekday mornings" maxLength={100}/></label>
         </div>
         <p className="form-privacy">Please keep this enquiry to contact details and preferences. You can discuss personal matters directly with the team.</p>
-        <button className="button form-submit" type="submit">Prepare my enquiry</button>
-        <p className="form-bottom-note">Nothing is sent until you choose WhatsApp or email and send your message.</p>
+        <button className="button form-submit" type="submit">Review my message</button>
+        <p className="form-bottom-note">Review your message, then send it by WhatsApp or email.</p>
       </form>
       {message && <div ref={result} tabIndex={-1} className="enquiry-ready" aria-live="polite">
         <div><CheckCircle2 size={24}/><h3>Your enquiry is ready to send.</h3></div>
         <p>Choose how you’d like to contact us. Your message hasn’t been sent yet.</p>
+        <p className="enquiry-message-preview">{message}</p>
         <div className="button-row">
           <a className="button" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/>Continue on WhatsApp</a>
           <a className="button button-outline" href={mailto}><Mail size={18}/>Open email</a>
         </div>
-        <button type="button" className="enquiry-edit" onClick={() => setMessage('')}>Review my details</button>
+        <button type="button" className="enquiry-edit" onClick={() => setMessage('')}>Edit my details</button>
       </div>}
       <a className="enquiry-call" href={`tel:${contact.phoneHref}`}><Phone size={17} aria-hidden="true"/>Prefer to speak? Call {contact.phone}</a>
     </div>

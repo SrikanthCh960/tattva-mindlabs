@@ -68,21 +68,21 @@
   background:var(--ivory);color:var(--ink);
 }
 .antaraa-workshop-page .antaraa-hero{
-  max-width:none;background-color:#183d33;
-  background-image:linear-gradient(90deg,#14392ff2 0%,#173e33da 52%,#173e3399 100%),url("/media/antaraa-misty-river.webp");
+  max-width:none;background-color:#3d2c21;
+  background-image:linear-gradient(90deg,#291b15dc 0%,#402b20ac 52%,#402b204a 100%),url("/media/antaraa-misty-river.webp");
   background-position:center;background-size:cover;color:#f4f3e8;
 }
-.antaraa-workshop-page .antaraa-hero .back-link{color:#d4e0c9}
-.antaraa-workshop-page .antaraa-hero .eyebrow{color:#d0dfbb;font-size:12px;letter-spacing:.13em}
+.antaraa-workshop-page .antaraa-hero .back-link{color:#f3dcc1}
+.antaraa-workshop-page .antaraa-hero .eyebrow{color:#eed6b7;font-size:13px;letter-spacing:.13em}
 .antaraa-workshop-page .antaraa-hero h1{font-size:clamp(92px,9.4vw,136px);line-height:1.12;color:#f0e7c4}
-.antaraa-workshop-page .programme-tagline{color:#f1f1e2}
-.antaraa-workshop-page .antaraa-hero-copy>p:not(.eyebrow):not(.programme-tagline){color:#d7e2d0;font-size:16px;line-height:1.85}
-.antaraa-workshop-page .antaraa-hero .launch-label{border-color:#adc49888;color:#e8edd8}
-.antaraa-workshop-page .antaraa-hero .button-cream{background:#e3ebd7;border-color:#e3ebd7;color:#193d31}
+.antaraa-workshop-page .programme-tagline{color:#fff3e2}
+.antaraa-workshop-page .antaraa-hero-copy>p:not(.eyebrow):not(.programme-tagline){color:#f5e4d5;font-size:16px;line-height:1.85}
+.antaraa-workshop-page .antaraa-hero .launch-label{border-color:#ebcda087;color:#fff3e2}
+.antaraa-workshop-page .antaraa-hero .button-cream{background:#f5e5d0;border-color:#f5e5d0;color:#462d20}
 .antaraa-workshop-page .antaraa-hero-image{overflow:hidden}
 .antaraa-workshop-page .antaraa-hero-image::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,#183d3380,transparent 35%),linear-gradient(0deg,#183d3326,transparent 30%);
+  background:linear-gradient(90deg,#402b2070,transparent 35%),linear-gradient(0deg,#402b2033,transparent 30%);
 }
 .antaraa-workshop-page .section .eyebrow{color:#496b58}
 .antaraa-workshop-page .split-editorial p{font-size:16px;line-height:1.85;color:#526c5e}
