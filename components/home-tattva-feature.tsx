@@ -19,7 +19,7 @@ export function HomeTattvaFeature() {
           <span className="small-note">Discover our philosophy and the person behind it.</span>
         </div>
         <div className="antaraa-photo">
-          <Image src="/media/archana-portrait.webp" alt="Dr Archana Nanduri, founder of Tattva Mindlabs" fill sizes="(max-width:760px) 100vw, 50vw"/>
+          <Image src="/media/archana-riverside.webp" alt="Dr Archana Nanduri, founder of Tattva Mindlabs, in a quiet riverside setting" fill sizes="(max-width:760px) 100vw, 50vw"/>
           <div className="image-annotation"><span>Dr Archana Nanduri</span><small>Founder, Tattva Mindlabs</small></div>
         </div>
       </div>
